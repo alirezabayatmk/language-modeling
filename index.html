@@ -77,6 +77,72 @@ footer p{margin:6px 0}
 </header>
 
 <ul class="pieces">
+  <li class="piece" id="understanding-bert">
+    <a class="img" href="understanding-bert/" aria-label="Open the simulation">
+      <img src="understanding-bert/preview.png" width="1200" height="630"
+           alt="A slide of the simulation: a tiny BERT's network view, with the masked-language-model head on every lane and the next-sentence head on the [CLS] lane.">
+    </a>
+    <div class="body">
+      <div class="meta">Simulation · 114 slides · November 2026</div>
+      <h2><a href="understanding-bert/">Understanding BERT: An Interactive Simulation</a></h2>
+      <p>A tiny BERT, built like the real one, from raw text to a fine-tuned classifier, one operation per slide:</p>
+      <ul>
+        <li>a WordPiece tokenizer, sentence pairs with segments, attention that reads both sides;</li>
+        <li>the two pretraining tasks (filling in hidden tokens, next-sentence prediction), one summed loss, backpropagation and Adam;</li>
+        <li>fine-tuning: the pretraining heads replaced by a classifier; sentence vectors trained on pairs, and search with them.</li>
+      </ul>
+      <p>Every number on the slides comes from <code>tiny_bert.py</code>, one PyTorch file. It is the companion to <a href="training-a-transformer/">Training a Transformer</a>: each slide is marked as the same as in GPT, changed for BERT, or new.</p>
+      <div class="actions">
+        <a class="btn pri" href="understanding-bert/">Open the simulation →</a>
+        <a class="btn" href="understanding-bert/tiny_bert.py" download>tiny_bert.py</a>
+      </div>
+      <details>
+        <summary>How to cite</summary>
+        <pre>Bayat Makou, A. (2026). Understanding BERT: An Interactive Simulation.
+https://alirezabayatmk.github.io/language-modeling/understanding-bert/ doi:10.5281/zenodo.24409642</pre>
+        <pre>@misc{bayatmakou2026understandingbert,
+  author = {Bayat Makou, Alireza},
+  title  = {Understanding BERT: An Interactive Simulation},
+  year   = {2026},
+  doi    = {10.5281/zenodo.24409642},
+  url    = {https://alirezabayatmk.github.io/language-modeling/understanding-bert/}
+}</pre>
+      </details>
+    </div>
+  </li>
+  <li class="piece" id="named-entity-recognition">
+    <a class="img" href="named-entity-recognition/" aria-label="Open the simulation">
+      <img src="named-entity-recognition/preview.png" width="1200" height="630"
+           alt="A slide of the simulation: the Viterbi trellis of a hidden Markov model tagging a sentence with person, organization and location names.">
+    </a>
+    <div class="body">
+      <div class="meta">Simulation · 36 slides · November 2026</div>
+      <h2><a href="named-entity-recognition/">Named Entity Recognition Before Neural Networks: An Interactive Simulation</a></h2>
+      <p>Five classic ways to find names in text, each built on the CoNLL-2003 training set and scored on its test set:</p>
+      <ul>
+        <li>BIO tags and entity-level precision, recall and F1;</li>
+        <li>hand-written rules and a gazetteer;</li>
+        <li>a hidden Markov model with Viterbi, a token classifier and a conditional random field, every probability worked on screen.</li>
+      </ul>
+      <p>Every number comes from <code>classic_ner.py</code>. The example sentences are written for the page; the dataset itself is not included.</p>
+      <div class="actions">
+        <a class="btn pri" href="named-entity-recognition/">Open the simulation →</a>
+        <a class="btn" href="named-entity-recognition/classic_ner.py" download>classic_ner.py</a>
+      </div>
+      <details>
+        <summary>How to cite</summary>
+        <pre>Bayat Makou, A. (2026). Named Entity Recognition Before Neural Networks: An Interactive Simulation.
+https://alirezabayatmk.github.io/language-modeling/named-entity-recognition/ doi:10.5281/zenodo.24409642</pre>
+        <pre>@misc{bayatmakou2026ner,
+  author = {Bayat Makou, Alireza},
+  title  = {Named Entity Recognition Before Neural Networks: An Interactive Simulation},
+  year   = {2026},
+  doi    = {10.5281/zenodo.24409642},
+  url    = {https://alirezabayatmk.github.io/language-modeling/named-entity-recognition/}
+}</pre>
+      </details>
+    </div>
+  </li>
   <li class="piece" id="training-a-transformer">
     <a class="img" href="training-a-transformer/" aria-label="Open the simulation">
       <img src="training-a-transformer/preview.png" width="1200" height="630"
@@ -117,8 +183,8 @@ https://alirezabayatmk.github.io/language-modeling/training-a-transformer/ doi:1
   <p>© 2026 Alireza Bayat Makou. Content licensed under
      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>;
      code under the MIT License.</p>
-  <p>The model and the training loop build on <a href="https://github.com/karpathy/nanoGPT">nanoGPT</a>
-     by Andrej Karpathy (MIT).</p>
+  <p>The GPT model and its training loop in Training a Transformer build on
+     <a href="https://github.com/karpathy/nanoGPT">nanoGPT</a> by Andrej Karpathy (MIT).</p>
   <p><a href="https://github.com/alirezabayatmk/language-modeling">Source on GitHub</a></p>
 </footer>
 </div>

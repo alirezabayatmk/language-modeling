@@ -9,15 +9,20 @@ Interactive simulations and short, runnable code on how language models work, by
 | Piece | What it is |
 |---|---|
 | [Training a Transformer](https://alirezabayatmk.github.io/language-modeling/training-a-transformer/) | A 93-slide interactive simulation of one training run of a tiny GPT: tokenizer, embeddings, attention, MLP, loss, backpropagation, AdamW updates and sampling. Every number comes from [`tiny_gpt.py`](training-a-transformer/tiny_gpt.py). |
+| [Understanding BERT](https://alirezabayatmk.github.io/language-modeling/understanding-bert/) | A 114-slide interactive simulation of a tiny BERT: WordPiece, segments, bidirectional attention, masked language modeling and next-sentence prediction, backpropagation and Adam, fine-tuning a classifier, and sentence vectors. Every number comes from [`tiny_bert.py`](understanding-bert/tiny_bert.py). |
+| [Named Entity Recognition Before Neural Networks](https://alirezabayatmk.github.io/language-modeling/named-entity-recognition/) | A 36-slide interactive simulation of rules, a gazetteer, an HMM with Viterbi, a token classifier and a CRF on CoNLL-2003, scored at the entity level. Every number comes from [`classic_ner.py`](named-entity-recognition/classic_ner.py). |
 
 ## Run the code
 
 ```bash
 pip install torch
 python training-a-transformer/tiny_gpt.py   # CPU only, about 20 s on a laptop
+python understanding-bert/tiny_bert.py       # CPU only, about a minute
+pip install datasets scikit-learn sklearn-crfsuite numpy
+python named-entity-recognition/classic_ner.py   # about 2 minutes; downloads CoNLL-2003 from the Hugging Face Hub
 ```
 
-The script reproduces the numbers shown in the simulation: the losses, the trained model's predictions and the generated text.
+Each script reproduces the numbers shown in its simulation. CoNLL-2003 is not part of this repository; it is downloaded at run time and is subject to its own terms of use.
 
 ## License
 
