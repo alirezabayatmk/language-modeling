@@ -4,7 +4,7 @@
 a token classifier (logistic regression) and a CRF.
 
 CoNLL-2003 English (Reuters news, 1996): build each method on the training set, score it on the test set at the entity
-level. Runs on a CPU in about 2 minutes (the token classifier and the CRF train for about 1 minute each).
+level. Runs on a CPU in about 2 minutes (the token classifier trains for about 1 minute, the CRF for about 10 seconds).
 """
 import re
 from collections import Counter, defaultdict

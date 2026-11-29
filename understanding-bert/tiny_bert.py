@@ -264,7 +264,7 @@ def get_lr(it, steps=STEPS, lr=LR, warmup=WARMUP):
 def train_step(m, opt, lr, *batch):
     for g in opt.param_groups:
         g["lr"] = lr
-    loss = m(*batch)[-1]                    # forward: MLM loss + NSP loss
+    loss = m(*batch)[-1]                    # forward: the model's loss (pretraining: MLM + NSP)
     opt.zero_grad(set_to_none=True)
     loss.backward()                         # backward: every gradient
     torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0)   # as in BERT's code

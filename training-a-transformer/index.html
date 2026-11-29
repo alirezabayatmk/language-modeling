@@ -1371,7 +1371,7 @@ function cbZoom(z) { CB_ZOOM = z; if (z && CB_STATE !== "on") return cbSetState(
 
 /* ---- highlight and scroll */
 function setCode(st, animated = true) {
-  const box = $("#code"), c = typeof st === "object" && st.hl && !st.title ? st : codeFor(st), show = CB_STATE === "on" && !!c;
+  const box = $("#code"), c = typeof st === "object" && st.hl && !st.title ? st : codeFor(st), show = CB_STATE === "on" && !!c, wasOff = box.classList.contains("off");
   document.body.classList.toggle("nocode", !show);
   box.classList.toggle("off", !show);
   $("#codechip").classList.toggle("off", !(CB_STATE === "min" && c)); document.body.classList.toggle("chipon", CB_STATE === "min" && !!c);
@@ -1382,6 +1382,8 @@ function setCode(st, animated = true) {
   if (!c.sub) cbCardHide();
   cbMark(c.hl);
   if (show) cbScrollTo(c.hl, animated && ANIM);
+  /* the box was hidden on the slide before (no code there): it is still being laid out, so scroll again once it has settled */
+  if (show && (wasOff || !$("#code .cw").clientHeight)) { const hl = c.hl; [80, 450, 900].forEach(ms => setTimeout(() => { if (CB_HL === hl) cbScrollTo(hl, false); }, ms)); }
 }
 function cbMark(hl) {
   CB_HL = hl; const on = new Set(hl);
@@ -2433,7 +2435,7 @@ function outNet(L, h) {
   N_.bt = V.map((_, v) => sv(s, "text", {x: OUX.bar + 6, y: OUY.o(v) + 3.5, "font-size": 9.5, "font-weight": 700, fill: "#334155", "font-family": "var(--mono)"}, ""));
   div("gtag", L, {left: px(OUX.i), top: "206px", color: C.out, fontSize: "14.5px"}, tx("$f$: row is_ of $F$"));
   div("gtag", L, {left: px((OUX.i + OUX.o) / 2), top: "742px", color: C.out, fontSize: "13.5px"}, "edges: the rows of E (weight tying)");
-  div("gtag", L, {left: px(OUX.o + 20), top: "166px", color: C.out, fontSize: "14.5px"}, "57 outputs: token ID (token)");
+  div("gtag", L, {left: px(OUX.o + 20), top: "156px", color: C.out, fontSize: "14.5px"}, "57 outputs: token ID (token)");
   N_.edges = (v, k) => N_.e.forEach((r, vv) => r.forEach((l, kk) => { const on = (v == null || vv === v) && (k == null || kk === k); l.setAttribute("opacity", v == null && k == null ? .2 : on ? 1 : .04); l.setAttribute("stroke-width", on && (v != null || k != null) ? 3 : .8); }));
   N_.vals = (vals, mode) => {
     const mx = mode === "prob" ? Math.max(...vals) : maxAbs([vals]), W = mode === "prob" ? 150 : 70;
@@ -2506,7 +2508,7 @@ function drawCG(L) {
   sv(s, "text", {x: (vx + wx) / 2, y: vy + 76, "text-anchor": "middle", "font-size": 12, fill: "#64748b", "font-weight": 700}, "V");
   [[ax, bx, ay - 98, "skip: X"], [cx, dx, cy - 98, "skip: U"]].forEach(([a, b, y, t]) => sv(s, "text", {x: (a + b) / 2, y, "text-anchor": "middle", "font-size": 12.5, fill: "#64748b", "font-weight": 700}, t));
   const [ux, uy] = pos(0, 18), [u2x, u2y] = pos(1, 0);
-  sv(s, "text", {x: ux, y: uy + 42, "text-anchor": "middle", "font-size": 12.5, fill: "#64748b", "font-weight": 700}, "continues below ↓");
+  sv(s, "text", {x: ux + 28, y: uy + 42, "text-anchor": "end", "font-size": 12.5, fill: "#64748b", "font-weight": 700}, "continues below ↓");
   sv(s, "text", {x: u2x - 30, y: u2y + 42, "text-anchor": "start", "font-size": 12.5, fill: "#64748b", "font-weight": 700}, "↑ from above");
   /* weight leaves */
   leaves.forEach(([ri, i, lab, sub]) => { const [x, y] = pos(ri, i), ly = ri ? y + 110 : y - 104 + (i === 3 || i === 15 ? 0 : 0), g = sv(s, "g", {});
@@ -5280,7 +5282,7 @@ try { QUIZON = localStorage.getItem("tat-exercises") === "on"; } catch (e) {}
 const quizFor = s => QUIZON ? (QUIZ.find(([pre]) => s.title.startsWith(pre)) || [])[1] : undefined;
 let QEL = null, QSET = null;
 function quizHide() { if (QEL) { QEL.remove(); QEL = null; } }
-function quizShow(q, sc) { quizHide(); QEL = div("note quiz", SC[sc].hud, {left: px(q.x), top: px(q.y), width: px(q.w)}, `<span class="k">your turn</span>${q.html}<div class="qhint">${q.last ? "discuss in pairs, then share" : q.end ? "then → for the answer" : "press → to see the answer"}</div>`); }
+function quizShow(q, sc) { quizHide(); QEL = div("note quiz", SC[sc].hud, {left: px(q.x), top: px(q.y), width: px(q.w)}, `<span class="k">your turn</span>${q.html}<div class="qhint">${q.last ? "think it through: there is no single answer" : q.end ? "then → for the answer" : "press → to see the answer"}</div>`); }
 function release() { const g = GATE ?? 0, H = HELD; GATE = null; HELD = []; quizHide(); H.forEach(([ms, f]) => at(ms - g, f)); }
 /* Next: while a slide is still animating, the first press shows its end state; only a finished (or static) slide moves on.
    At an exercise stop the answer stays hidden: Next first shows the "your turn" card, the next press reveals the answer. */
@@ -5365,7 +5367,7 @@ init(); fit();
   else { pos = -5; render(target0); }
   if (/play/.test(location.hash)) $("#play").click();
 }
-window.SIM = {LM, T1, IDS, V, D, OX, OV};   // for checks from the console
+window.SIM = {LM, T1, IDS, V, D, OX, OV, STEPS, QUIZ, busy: () => pending};   // for checks from the console
 
 })();
 </script>

@@ -1,5 +1,5 @@
 # The engine (simulation sources, build scripts, data) stays private: only the built pages are published.
-# engine/ is a local symlink to the private sources; tools/ holds the export script and the git hooks.
+# The sources live in a separate private folder; these entries only guard against copies landing here.
 engine
 engine/
 engine-*

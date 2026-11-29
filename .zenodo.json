@@ -1,14 +1,37 @@
 {
   "title": "Language Modeling: interactive simulations and code",
   "upload_type": "software",
-  "creators": [{"name": "Bayat Makou, Alireza"}],
-  "description": "<p>Interactive simulations and short, runnable code on how language models work.</p><p>First piece: <em>Training a Transformer</em>, a step-by-step simulation of one training run of a tiny GPT (tokenizer, embeddings, attention, MLP, loss, backpropagation, updates, sampling), with <code>tiny_gpt.py</code>, the 300-line PyTorch script behind every number. Online: https://alirezabayatmk.github.io/language-modeling/</p><p>Content: CC BY-NC-SA 4.0. Code: MIT. The model and training loop are adapted from nanoGPT by Andrej Karpathy (MIT).</p>",
+  "creators": [
+    {
+      "name": "Bayat Makou, Alireza"
+    }
+  ],
+  "description": "<p>Interactive simulations and short, runnable code on how language models work: every step shown, every number in the worked examples computed by a script you can read and run. Online: https://alirezabayatmk.github.io/language-modeling/</p><ul><li><em>Training a Transformer</em>: one training run of a tiny GPT (tokenizer, embeddings, attention, MLP, loss, backpropagation, AdamW updates, sampling), with <code>tiny_gpt.py</code>.</li><li><em>Understanding BERT</em>: a tiny BERT (WordPiece, segments, bidirectional attention, masked language modeling and next-sentence prediction, backpropagation and AdamW, fine-tuning a classifier, sentence vectors), with <code>tiny_bert.py</code>.</li><li><em>Named Entity Recognition Before Neural Networks</em>: rules, a gazetteer, an HMM with Viterbi, a token classifier and a CRF on CoNLL-2003, scored at the entity level, with <code>classic_ner.py</code>. The dataset is not included; it is downloaded at run time.</li></ul><p>Content: CC BY-NC-SA 4.0. Code: MIT. The GPT model and training loop are adapted from nanoGPT by Andrej Karpathy (MIT).</p>",
   "access_right": "open",
   "license": "cc-by-nc-sa-4.0",
-  "keywords": ["transformer", "language model", "GPT", "attention", "backpropagation", "interactive simulation", "education"],
+  "keywords": [
+    "transformer",
+    "language model",
+    "GPT",
+    "BERT",
+    "named entity recognition",
+    "attention",
+    "backpropagation",
+    "conditional random field",
+    "interactive simulation",
+    "education"
+  ],
   "related_identifiers": [
-    {"identifier": "https://alirezabayatmk.github.io/language-modeling/", "relation": "isDocumentedBy", "resource_type": "publication"},
-    {"identifier": "https://github.com/karpathy/nanoGPT", "relation": "isDerivedFrom", "resource_type": "software"}
+    {
+      "identifier": "https://alirezabayatmk.github.io/language-modeling/",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication"
+    },
+    {
+      "identifier": "https://github.com/karpathy/nanoGPT",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    }
   ],
   "language": "eng"
 }

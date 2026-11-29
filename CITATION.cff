@@ -35,3 +35,15 @@ references:
         given-names: Andrej
     url: "https://github.com/karpathy/nanoGPT"
     license: MIT
+  - type: conference-paper
+    title: "Introduction to the CoNLL-2003 Shared Task: Language-Independent Named Entity Recognition"
+    authors:
+      - family-names: "Tjong Kim Sang"
+        given-names: "Erik F."
+      - family-names: "De Meulder"
+        given-names: "Fien"
+    year: 2003
+    collection-title: "Proceedings of the Seventh Conference on Natural Language Learning at HLT-NAACL 2003"
+    start: 142
+    end: 147
+    url: "https://aclanthology.org/W03-0419/"
