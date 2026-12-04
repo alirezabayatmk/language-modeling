@@ -16,13 +16,21 @@ abstract: >-
   "Training a Transformer": a step-by-step simulation of one training run of a tiny GPT, with tiny_gpt.py.
   "Understanding BERT": a tiny BERT from tokenizer to pretraining, fine-tuning and sentence vectors, with tiny_bert.py.
   "Named Entity Recognition Before Neural Networks": rules, a gazetteer, an HMM, a token classifier and a CRF
-  on CoNLL-2003, with classic_ner.py. Every number in the simulations comes from the scripts.
+  on CoNLL-2003, with classic_ner.py.
+  "Understanding T5": a tiny encoder-decoder from span corruption to closed-book question answering, with tiny_t5.py.
+  "Mixture of Experts": a tiny OLMoE-style model with a top-2 router over 8 experts, with tiny_moe.py.
+  "Scaling a Transformer": parameters, FLOPs, memory and 61 training runs on FineWeb-Edu, from IsoFLOP curves
+  to the Chinchilla rule, with scaling_runs.py. Every number in the simulations comes from the scripts.
 keywords:
   - transformer
   - language model
   - GPT
   - BERT
   - named entity recognition
+  - T5
+  - encoder-decoder
+  - mixture of experts
+  - scaling laws
   - attention
   - backpropagation
   - interactive simulation
@@ -47,3 +55,17 @@ references:
     start: 142
     end: 147
     url: "https://aclanthology.org/W03-0419/"
+  - type: dataset
+    title: "FineWeb-Edu"
+    authors:
+      - family-names: Lozhkov
+        given-names: Anton
+      - family-names: "Ben Allal"
+        given-names: Loubna
+      - family-names: "von Werra"
+        given-names: Leandro
+      - family-names: Wolf
+        given-names: Thomas
+    year: 2024
+    url: "https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu"
+    license: ODC-By-1.0

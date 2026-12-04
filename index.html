@@ -19,7 +19,13 @@
  "url": "https://alirezabayatmk.github.io/language-modeling/",
  "author": {"@type": "Person", "name": "Alireza Bayat Makou"},
  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
- "hasPart": [{"@type": "LearningResource", "name": "Understanding BERT: An Interactive Simulation",
+ "hasPart": [{"@type": "LearningResource", "name": "Scaling a Transformer: An Interactive Simulation",
+              "url": "https://alirezabayatmk.github.io/language-modeling/scaling-a-transformer/"},
+             {"@type": "LearningResource", "name": "Mixture of Experts: An Interactive Simulation",
+              "url": "https://alirezabayatmk.github.io/language-modeling/mixture-of-experts/"},
+             {"@type": "LearningResource", "name": "Understanding T5: An Interactive Simulation",
+              "url": "https://alirezabayatmk.github.io/language-modeling/understanding-t5/"},
+             {"@type": "LearningResource", "name": "Understanding BERT: An Interactive Simulation",
               "url": "https://alirezabayatmk.github.io/language-modeling/understanding-bert/"},
              {"@type": "LearningResource", "name": "Named Entity Recognition Before Neural Networks: An Interactive Simulation",
               "url": "https://alirezabayatmk.github.io/language-modeling/named-entity-recognition/"},
@@ -82,6 +88,105 @@ footer p{margin:6px 0}
 </header>
 
 <ul class="pieces">
+  <li class="piece" id="scaling-a-transformer">
+    <a class="img" href="scaling-a-transformer/" aria-label="Open the simulation">
+      <img src="scaling-a-transformer/preview.png" width="1200" height="630"
+           alt="A slide of the simulation: four IsoFLOP curves of real training runs, one per compute budget, each with its lowest point marked.">
+    </a>
+    <div class="body">
+      <div class="meta">Simulation · 52 slides · December 2026</div>
+      <h2><a href="scaling-a-transformer/">Scaling a Transformer: An Interactive Simulation</a></h2>
+      <p>You have 100 A100 GPUs for 30 days: what model should you train? One question, answered step by step with real training runs:</p>
+      <ul>
+        <li>counting parameters and FLOPs (training costs about 6&nbsp;N&nbsp;D), the budget, memory per parameter, and splitting training across GPUs;</li>
+        <li>61 training runs of nine GPT-2-shaped model sizes on FineWeb-Edu: IsoFLOP valleys, power laws, Kaplan against Chinchilla;</li>
+        <li>the answer (16.4B parameters on 328B tokens), then what changes when the model will also be used or the data runs out, and why the choice of tokenizer matters.</li>
+      </ul>
+      <p>The runs and the fits come from <code>scaling_runs.py</code>, a 270-line PyTorch script built on nanoGPT. The results of all 61 runs are included, so the fits run again on a laptop CPU in seconds.</p>
+      <div class="actions">
+        <a class="btn pri" href="scaling-a-transformer/">Open the simulation →</a>
+        <a class="btn" href="scaling-a-transformer/scaling_runs.py" download>scaling_runs.py</a>
+      </div>
+      <details>
+        <summary>How to cite</summary>
+        <pre>Bayat Makou, A. (2026). Scaling a Transformer: An Interactive Simulation.
+https://alirezabayatmk.github.io/language-modeling/scaling-a-transformer/ doi:10.5281/zenodo.24409642</pre>
+        <pre>@misc{bayatmakou2026scalingtransformer,
+  author = {Bayat Makou, Alireza},
+  title  = {Scaling a Transformer: An Interactive Simulation},
+  year   = {2026},
+  doi    = {10.5281/zenodo.24409642},
+  url    = {https://alirezabayatmk.github.io/language-modeling/scaling-a-transformer/}
+}</pre>
+      </details>
+    </div>
+  </li>
+  <li class="piece" id="mixture-of-experts">
+    <a class="img" href="mixture-of-experts/" aria-label="Open the simulation">
+      <img src="mixture-of-experts/preview.png" width="1200" height="630"
+           alt="A slide of the simulation: a tiny mixture-of-experts model, with a router in each of its two layers sending every token to two of eight experts.">
+    </a>
+    <div class="body">
+      <div class="meta">Simulation · 187 slides · December 2026</div>
+      <h2><a href="mixture-of-experts/">Mixture of Experts: An Interactive Simulation</a></h2>
+      <p>A tiny mixture-of-experts language model, built like OLMoE, from raw text to generated text, one operation per slide:</p>
+      <ul>
+        <li>a router that sends each token to 2 of 8 experts, the load-balancing loss and the router z-loss, and what happens without them;</li>
+        <li>the backward pass through the router and the experts, AdamW, 2,000 training steps, and what the experts end up specializing in;</li>
+        <li>the cost: weights stored against weights used per token, from our model to OLMoE-1B-7B, and a larger comparison with dense models on FineWeb-Edu.</li>
+      </ul>
+      <p>Every number in the worked example comes from <code>tiny_moe.py</code>, a 370-line PyTorch script. The trained model also runs in the page: type a prompt and see which experts each token gets.</p>
+      <div class="actions">
+        <a class="btn pri" href="mixture-of-experts/">Open the simulation →</a>
+        <a class="btn" href="mixture-of-experts/tiny_moe.py" download>tiny_moe.py</a>
+      </div>
+      <details>
+        <summary>How to cite</summary>
+        <pre>Bayat Makou, A. (2026). Mixture of Experts: An Interactive Simulation.
+https://alirezabayatmk.github.io/language-modeling/mixture-of-experts/ doi:10.5281/zenodo.24409642</pre>
+        <pre>@misc{bayatmakou2026mixtureofexperts,
+  author = {Bayat Makou, Alireza},
+  title  = {Mixture of Experts: An Interactive Simulation},
+  year   = {2026},
+  doi    = {10.5281/zenodo.24409642},
+  url    = {https://alirezabayatmk.github.io/language-modeling/mixture-of-experts/}
+}</pre>
+      </details>
+    </div>
+  </li>
+  <li class="piece" id="understanding-t5">
+    <a class="img" href="understanding-t5/" aria-label="Open the simulation">
+      <img src="understanding-t5/preview.png" width="1200" height="630"
+           alt="A slide of the simulation: a tiny T5, with the encoder reading 17 input tokens and the decoder writing 6 target tokens through cross-attention.">
+    </a>
+    <div class="body">
+      <div class="meta">Simulation · 182 slides · December 2026</div>
+      <h2><a href="understanding-t5/">Understanding T5: An Interactive Simulation</a></h2>
+      <p>A tiny T5, built like the original, from raw text to a fine-tuned question answerer, one operation per slide:</p>
+      <ul>
+        <li>a SentencePiece unigram tokenizer, span corruption with sentinel tokens, and relative position buckets;</li>
+        <li>the encoder, the decoder with cross-attention, backpropagation and AdamW, 8,000 pretraining steps, and greedy decoding;</li>
+        <li>fine-tuning on closed-book questions: the facts come from pretraining, and the model answers questions it never saw in fine-tuning.</li>
+      </ul>
+      <p>Every number on the slides comes from <code>tiny_t5.py</code>, a 450-line PyTorch script. Each slide is marked as the same as in GPT or BERT, changed for T5, or new, and the trained model runs in the page.</p>
+      <div class="actions">
+        <a class="btn pri" href="understanding-t5/">Open the simulation →</a>
+        <a class="btn" href="understanding-t5/tiny_t5.py" download>tiny_t5.py</a>
+      </div>
+      <details>
+        <summary>How to cite</summary>
+        <pre>Bayat Makou, A. (2026). Understanding T5: An Interactive Simulation.
+https://alirezabayatmk.github.io/language-modeling/understanding-t5/ doi:10.5281/zenodo.24409642</pre>
+        <pre>@misc{bayatmakou2026understandingt5,
+  author = {Bayat Makou, Alireza},
+  title  = {Understanding T5: An Interactive Simulation},
+  year   = {2026},
+  doi    = {10.5281/zenodo.24409642},
+  url    = {https://alirezabayatmk.github.io/language-modeling/understanding-t5/}
+}</pre>
+      </details>
+    </div>
+  </li>
   <li class="piece" id="understanding-bert">
     <a class="img" href="understanding-bert/" aria-label="Open the simulation">
       <img src="understanding-bert/preview.png" width="1200" height="630"
@@ -187,7 +292,7 @@ https://alirezabayatmk.github.io/language-modeling/training-a-transformer/ doi:1
   <p>© 2026 Alireza Bayat Makou. Content licensed under
      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a>;
      code under the MIT License.</p>
-  <p>The GPT model and its training loop in Training a Transformer build on
+  <p>The GPT model and its training loop in Training a Transformer and Scaling a Transformer build on
      <a href="https://github.com/karpathy/nanoGPT">nanoGPT</a> by Andrej Karpathy (MIT).</p>
   <p><a href="https://github.com/alirezabayatmk/language-modeling">Source on GitHub</a></p>
 </footer>
